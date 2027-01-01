@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Black background -->
-  <rect width="512" height="512" fill="#000000" rx="80"/>
+  <!-- Tomato background -->
+  <rect width="512" height="512" fill="#d9482b" rx="112"/>
 
-  <!-- White "R" -->
-  <text x="256" y="380" font-family="system-ui, -apple-system, sans-serif" font-size="380" font-weight="400" fill="#ffffff" text-anchor="middle">R</text>
+  <!-- Cream casserole: knob, lid, body, handles -->
+  <g fill="#fff4e0" transform="translate(256 256) scale(1.15) translate(-256 -257)">
+    <circle cx="256" cy="142" r="30"/>
+    <path d="M120 234a136 78 0 0 1 272 0z"/>
+    <path d="M120 264h272v82a56 56 0 0 1-56 56H176a56 56 0 0 1-56-56z"/>
+    <rect x="76" y="264" width="360" height="46" rx="23"/>
+  </g>
 </svg>

@@ -10,7 +10,7 @@ export default defineConfig({
     recipesIndexPlugin(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icon.svg"],
+      includeAssets: ["icon.svg", "apple-touch-icon.png"],
       manifest: {
         name: "Recettes",
         short_name: "Recettes",
@@ -22,14 +22,26 @@ export default defineConfig({
         icons: [
           {
             src: "/recettes/icon.svg",
-            sizes: "192x192 512x512",
+            sizes: "any",
             type: "image/svg+xml",
             purpose: "any",
           },
           {
-            src: "/recettes/icon.svg",
+            src: "/recettes/icon-192.png",
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "any",
+          },
+          {
+            src: "/recettes/icon-512.png",
             sizes: "512x512",
-            type: "image/svg+xml",
+            type: "image/png",
+            purpose: "any",
+          },
+          {
+            src: "/recettes/icon-maskable-512.png",
+            sizes: "512x512",
+            type: "image/png",
             purpose: "maskable",
           },
         ],

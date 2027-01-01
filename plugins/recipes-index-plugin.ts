@@ -85,21 +85,19 @@ export function recipesIndexPlugin(): Plugin {
       }
     },
 
-    async handleHotUpdate({ file, server }) {
-      // Regenerate index when recipe files change in dev mode
-      if (file.includes("src/recipes") && file.endsWith(".md")) {
+    // Runs when a file is created, edited or deleted in dev mode
+    async hotUpdate({ file }) {
+      if (this.environment.name !== "client") return;
+
+      if (file.includes(RECIPES_DIR) && file.endsWith(".md")) {
         await generateIndex();
 
         // Invalidate the virtual module
-        const module = server.moduleGraph.getModuleById(
-          RESOLVED_VIRTUAL_MODULE_ID
-        );
+        const { moduleGraph, hot } = this.environment;
+        const module = moduleGraph.getModuleById(RESOLVED_VIRTUAL_MODULE_ID);
         if (module) {
-          server.moduleGraph.invalidateModule(module);
-          server.ws.send({
-            type: "full-reload",
-            path: "*",
-          });
+          moduleGraph.invalidateModule(module);
+          hot.send({ type: "full-reload", path: "*" });
         }
       }
     },

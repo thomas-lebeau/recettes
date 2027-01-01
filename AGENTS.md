@@ -12,7 +12,7 @@ npm run build    # type-check (tsc -b), then build to dist/
 npm run preview  # serve the production build
 ```
 
-There is no test suite. Run `npm run lint` and `npm run build` before every commit. CI runs both only on pushes to `main`, as part of the deploy, so nothing checks a branch or pull request for you.
+There is no test suite. Run `npm run lint` and `npm run build` before every commit. CI runs both on every pull request (`ci.yml`) and again before each deploy (`deploy.yml`).
 
 ## How it works
 
@@ -51,7 +51,6 @@ The time and servings lines are optional. The plugin only extracts times when `*
 
 ## Gotchas
 
-- Restart `npm run dev` after adding, renaming or deleting a recipe. The index refreshes only when an existing file is edited.
 - Keep `HashRouter`. GitHub Pages returns a 404 when a `BrowserRouter` URL is reloaded.
 - The `/recettes/` base path is set in `vite.config.ts` and repeated in the PWA manifest there (`start_url` and icons). Change them together.
 - The PWA service worker can serve an old build. If a change does not show up in `preview` or production, clear the site data.
